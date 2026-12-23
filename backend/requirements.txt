@@ -2,3 +2,11 @@ fastapi
 uvicorn[standard]
 python-dotenv
 httpx
+openai
+PyMuPDF
+faiss-cpu
+# Document memory and PDF ingestion dependencies
+numpy
+sentence-transformers
+pymupdf
+python-multipart

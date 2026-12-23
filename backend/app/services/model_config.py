@@ -1,5 +1,9 @@
-LIGHTNING_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
-SUPER_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+AGENT_MODEL = "deepseek-flash"
+SYNTHESIS_MODEL = "deepseek-flash"
 
-NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+
+# Backward-compatible names for existing imports
+LIGHTNING_MODEL = AGENT_MODEL
+SUPER_MODEL = SYNTHESIS_MODEL

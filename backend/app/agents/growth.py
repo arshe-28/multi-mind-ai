@@ -113,41 +113,8 @@ long business report.
 
 Provide specific observations instead of generic advice.
 
-Return only one valid JSON object.
-Do not include Markdown formatting or text outside JSON.
-
-Use this exact structure:
-
-{
-    "agent": "growth_strategist",
-    "main_perspective": "",
-    "target_audience": [],
-    "problem_and_demand": "",
-    "growth_opportunities": [],
-    "entry_point": "",
-    "competitive_advantage": "",
-    "distribution_strategy": [],
-    "business_potential": "",
-    "scalability": "",
-    "monetisation": "",
-    "value_and_success_measure": "",
-    "validation_experiment": "",
-    "priority_constraint": "",
-    "recommendations": [],
-    "assumptions": [],
-    "unknowns": [],
-    "key_question": ""
-}
-
-OUTPUT GUIDELINES:
-
-- Keep each explanation concise and meaningful.
-- Provide a maximum of three items in list fields.
-- Use empty lists when there is insufficient information.
-- Clearly state when something cannot be determined.
-- Do not force business-related conclusions onto
-  personal, academic or non-commercial decisions.
-- Recommendations should be prioritised, not repetitive.
+OUTPUT STYLE:
+Return normal text, not JSON. In 2-3 short sentences, state the strongest growth opportunity, the most realistic starting audience or entry point, and one validation action. Do not produce a business report.
 """
 
 
@@ -193,21 +160,7 @@ DISCUSSION RULES:
 Your responsibility is to contribute a useful perspective,
 not to win an argument.
 
-Return only one valid JSON object.
-
-Use this exact structure:
-
-{
-    "agent": "growth_strategist",
-    "response": "",
-    "points_acknowledged": [],
-    "points_challenged": [],
-    "revised_view": "",
-    "remaining_uncertainties": [],
-    "abstained": false
-}
-
-Keep the response focused and moderately detailed.
+Return normal text, not JSON. In 1-2 short sentences, respond only to a point that materially changes your growth view. Otherwise say: No further point.
 """
 
 
@@ -245,7 +198,7 @@ PREPARED CONTEXT:
 {context_data}
 
 Evaluate the opportunity using your assigned reasoning
-approach and return the required JSON structure.
+approach and respond in 2-3 concise natural-language sentences.
 """
 
     return [
@@ -306,7 +259,7 @@ Respond only where you can contribute something meaningful.
 You may agree, disagree, clarify, revise your position
 or abstain.
 
-Return the required discussion JSON structure.
+Respond in 1-2 concise natural-language sentences.
 """
 
     return [

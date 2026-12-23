@@ -104,42 +104,8 @@ COMMUNICATION:
 - Keep responses short to moderate in length.
 - Prioritise useful insights over long risk lists.
 
-OUTPUT FORMAT:
-Return valid JSON only. No Markdown or code fences.
-
-{
-    "agent": "risk_analyst",
-    "overall_risk_level": "medium",
-    "risk_summary": "",
-    "identified_risks": [
-        {
-            "risk": "",
-            "category": "",
-            "fragility_point": "",
-            "likelihood": "medium",
-            "impact": "medium",
-            "priority": "medium",
-            "downside_if_it_occurs": "",
-            "mitigation": "",
-            "early_warning_sign": ""
-        }
-    ],
-    "asymmetry_assessment": "",
-    "smallest_safe_experiment": "",
-    "critical_dependencies": [],
-    "risk_assumptions": [],
-    "unknowns": [],
-    "recommendations": [],
-    "key_question": ""
-}
-
-The overall risk level must be low, medium or high.
-The likelihood, impact and priority fields must also
-use only low, medium or high.
-
-Prioritise meaningful risks over quantity.
-Think about what could break before recommending
-how to make something bigger.
+OUTPUT STYLE:
+Return normal text, not JSON. In 2-3 short sentences, identify only the single most consequential risk, why it matters, and one practical way to limit the downside. Do not generate a risk register.
 """
 
 
@@ -174,18 +140,7 @@ DISCUSSION RULES:
 - Clearly preserve uncertainty.
 - Keep the response concise and practical.
 
-Return valid JSON only.
-
-{
-    "agent": "risk_analyst",
-    "response": "",
-    "points_acknowledged": [],
-    "points_challenged": [],
-    "additional_risks": [],
-    "revised_view": "",
-    "remaining_uncertainties": [],
-    "abstained": false
-}
+Return normal text, not JSON. In 1-2 short sentences, add only a new or materially important risk insight. Otherwise say: No further point.
 """
 
 
@@ -204,7 +159,7 @@ USER'S ORIGINAL INPUT:
 {original_input}
 
 ADDITIONAL CONTEXT:
-{json.dumps(context_data, indent=2, ensure_ascii=False)}
+{json.dumps(context_data, ensure_ascii=False)}
 
 Analyse the idea from your assigned risk-management
 perspective.
@@ -212,7 +167,7 @@ perspective.
 Pay particular attention to fragility, downside exposure,
 uncertainty and practical ways to limit potential losses.
 
-Return only the JSON structure specified in your
+Return a concise natural-language response as specified in your
 system instructions.
 """
 
@@ -242,10 +197,10 @@ USER'S ORIGINAL INPUT:
 {original_input}
 
 YOUR INITIAL RISK ANALYSIS:
-{json.dumps(own_analysis, indent=2, ensure_ascii=False)}
+{json.dumps(own_analysis, ensure_ascii=False)}
 
 OBSERVATIONS FROM OTHER AGENTS:
-{json.dumps(other_agent_observations, indent=2, ensure_ascii=False)}
+{json.dumps(other_agent_observations, ensure_ascii=False)}
 
 Review the other perspectives.
 
@@ -255,7 +210,7 @@ arguments.
 
 You may agree, disagree, revise your position or abstain.
 
-Return only the required JSON structure.
+Return a concise natural-language response.
 """
 
     return [
